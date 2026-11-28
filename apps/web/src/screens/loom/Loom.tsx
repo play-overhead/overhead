@@ -207,6 +207,7 @@ export function Loom() {
               {l.number}
             </Link>
           ))}
+          <Link to="/play/loom/hw" onClick={() => play("tap")}>1.4</Link>
         </nav>
         <div className="level-ledger">
           <span className="chip"><span className="dot" style={{ background: "var(--qubits)" }} />Qubits {lvl.dataQubits} + {placed.length}</span>
@@ -341,7 +342,7 @@ export function Loom() {
           title={outcome.medal === 3 ? "Level cleared, gold" : outcome.medal === 2 ? "Level cleared, silver" : "Level cleared"}
           lines={lvl.debrief}
           onClose={() => setShowDebrief(false)}
-          next={next ? { label: `Next: ${next.title}`, onClick: () => nav(`/play/loom/${idx + 2}`) } : { label: "Back to the campaign", onClick: () => nav("/") }}
+          next={next ? { label: `Next: ${next.title}`, onClick: () => nav(`/play/loom/${idx + 2}`) } : { label: "Next: on a real quantum computer", onClick: () => nav("/play/loom/hw") }}
         />
       )}
     </div>

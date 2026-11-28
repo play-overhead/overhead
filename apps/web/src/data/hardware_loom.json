@@ -1,0 +1,98 @@
+{
+ "backend": "ibm_kingston",
+ "mode": "hardware",
+ "date": "2026-11-28T23:15+00:00",
+ "jobId": "dc5m0neq4uuc73aaggu0",
+ "layout": [
+  67,
+  68,
+  69,
+  78,
+  89,
+  88
+ ],
+ "checkTargets": [
+  67,
+  69,
+  88,
+  89
+ ],
+ "ancillas": [
+  57,
+  70,
+  87,
+  90
+ ],
+ "n": 6,
+ "depth": 4,
+ "stabilizers": 16,
+ "shots": 1000,
+ "paulice": {
+  "gateNoise": 0.0021366063360220957,
+  "readoutNoise": 0.0064697265625
+ },
+ "measured": [
+  {
+   "checks": 0,
+   "fidelity": 0.8724003906249999,
+   "stderr": 0.00966028991927587,
+   "acceptance": 1.0
+  },
+  {
+   "checks": 1,
+   "fidelity": 0.8877962154961855,
+   "stderr": 0.008210876337825457,
+   "acceptance": 0.9798125
+  },
+  {
+   "checks": 2,
+   "fidelity": 0.9031113423281948,
+   "stderr": 0.00685218378740068,
+   "acceptance": 0.9335
+  },
+  {
+   "checks": 3,
+   "fidelity": 0.90893617762621,
+   "stderr": 0.009001454619886575,
+   "acceptance": 0.8475625
+  },
+  {
+   "checks": 4,
+   "fidelity": 0.9173262545483706,
+   "stderr": 0.007531684263219352,
+   "acceptance": 0.816875
+  }
+ ],
+ "predicted": [
+  {
+   "checks": 0,
+   "fidelity": 0.9331855468750001,
+   "stderr": 0.004969123797481525,
+   "acceptance": 1.0
+  },
+  {
+   "checks": 1,
+   "fidelity": 0.9305220170454545,
+   "stderr": 0.005328249065849733,
+   "acceptance": 0.99
+  },
+  {
+   "checks": 2,
+   "fidelity": 0.9623654678007916,
+   "stderr": 0.002549184444329607,
+   "acceptance": 0.9644375
+  },
+  {
+   "checks": 3,
+   "fidelity": 0.9602613466780545,
+   "stderr": 0.00358325336658556,
+   "acceptance": 0.954125
+  },
+  {
+   "checks": 4,
+   "fidelity": 0.9691187073919557,
+   "stderr": 0.0035677618403450718,
+   "acceptance": 0.9363125
+  }
+ ]
+}
