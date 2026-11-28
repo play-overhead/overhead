@@ -1,0 +1,37 @@
+.term {
+  border: 0; background: none; padding: 0; font: inherit; color: inherit;
+  text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--accent);
+  text-underline-offset: 3px; text-decoration-thickness: 2px;
+}
+.term:hover { color: var(--accent); }
+.term-chip {
+  border: 0; padding: 6px 12px; border-radius: 14px; background: var(--accent-soft);
+  color: var(--accent-strong); font-size: 13px;
+}
+.term-backdrop {
+  position: fixed; inset: 0; z-index: 50; display: flex; justify-content: flex-end; align-items: stretch;
+  background: color-mix(in srgb, var(--bg) 40%, transparent); backdrop-filter: blur(2px);
+  animation: fade 160ms ease;
+}
+.term-sheet {
+  width: min(440px, 100%); margin: 12px; display: flex; flex-direction: column; gap: 16px;
+  overflow-y: auto; animation: slide 200ms ease;
+}
+.term-sheet-head { display: flex; justify-content: space-between; align-items: center; }
+.term-title { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.term-body { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.term-formula { background: var(--surface-2); border-radius: var(--r-md); padding: 16px; font-size: 17px; overflow-x: auto; }
+.term-links { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.term-links a { color: var(--accent); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes slide { from { transform: translateX(24px); opacity: 0; } }
+@media (max-width: 560px) {
+  .term-backdrop { align-items: flex-end; }
+  .term-sheet { margin: 0; border-radius: var(--r-xl) var(--r-xl) 0 0; max-height: 85dvh; }
+}
+.debrief-backdrop { justify-content: center; align-items: center; }
+.debrief { width: min(520px, calc(100% - 24px)); display: flex; flex-direction: column; gap: 14px; animation: slide 220ms ease; }
+.debrief-list { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.debrief-list dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.debrief-list dd { margin: 4px 0 0; font-size: 15px; line-height: 1.5; }
+.debrief-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 6px; }

@@ -99,7 +99,7 @@ export function sample(c: Circuit, cfg: SampleConfig): SampleResult {
     // Ancillas are measured in the X basis: a Z component flips the outcome.
     let ok = true;
     cfg.ancillas.forEach((a, i) => {
-      let flip = frame.z[a] ^ (rng() < pm ? 1 : 0);
+      const flip = frame.z[a] ^ (rng() < pm ? 1 : 0);
       if (flip) {
         fired[i]++;
         ok = false;

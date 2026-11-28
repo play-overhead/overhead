@@ -1,4 +1,4 @@
-import { type DecodingGraph, BOUNDARY, bfs } from "./graph";
+import { type DecodingGraph, bfs } from "./graph";
 
 /**
  * Minimum weight perfect matching decoder, solved exactly.
