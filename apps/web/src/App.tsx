@@ -5,6 +5,8 @@ import { Home } from "./screens/Home";
 import { FieldGuide } from "./screens/FieldGuide";
 import { Building } from "./screens/Building";
 import { Loom } from "./screens/loom/Loom";
+import { Lattice } from "./screens/lattice/Lattice";
+import { ThresholdLab } from "./screens/lattice/ThresholdLab";
 import { LearnIndex } from "./screens/learn/LearnIndex";
 import { P0 } from "./screens/learn/P0";
 import { P1 } from "./screens/learn/P1";
@@ -31,7 +33,9 @@ export function App() {
               <Route path="/play/loom" element={<Loom />} />
               <Route path="/play/loom/:level" element={<Loom />} />
               <Route path="/play/bench/*" element={<Building title="The Bias Bench" track="Mitigation" />} />
-              <Route path="/play/lattice/*" element={<Building title="The Lattice" track="Correction" />} />
+              <Route path="/play/lattice" element={<Lattice />} />
+              <Route path="/play/lattice/lab" element={<ThresholdLab />} />
+              <Route path="/play/lattice/:level" element={<Lattice />} />
               <Route path="*" element={<Building title="Page not found" track="404" />} />
             </Routes>
           </main>
