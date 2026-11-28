@@ -1,0 +1,22 @@
+{
+  "name": "overhead",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Overhead: a game about quantum error detection, mitigation and correction. Pay in qubits, time, or shots.",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @overhead/web",
+    "build": "npm run build -w @overhead/web",
+    "preview": "npm run preview -w @overhead/web",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/core && tsc -p apps/web --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

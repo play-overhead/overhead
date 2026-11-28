@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Overhead: pay in qubits, time, or shots</title>
+    <meta name="description" content="A game about quantum error detection, mitigation and correction. Learn what every defence against noise costs." />
+    <meta name="theme-color" content="#f4f3ef" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Set the theme before first paint so there is no flash.
+      (function () {
+        var c = "system";
+        try { c = localStorage.getItem("overhead.theme") || "system"; } catch (e) {}
+        var dark = c === "dark" || (c === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

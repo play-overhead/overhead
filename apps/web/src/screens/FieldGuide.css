@@ -1,0 +1,20 @@
+.guide { display: flex; flex-direction: column; gap: 24px; }
+.guide-head { display: flex; flex-direction: column; gap: 10px; }
+.guide-index { display: flex; flex-direction: column; gap: 18px; align-self: flex-start; }
+.guide-search {
+  height: 44px; border-radius: var(--r-pill); border: 1px solid var(--line-strong);
+  background: var(--surface-2); color: var(--ink); padding: 0 16px; font: inherit; font-size: 14px;
+}
+.guide-group { display: flex; flex-direction: column; gap: 2px; }
+.guide-group .label { margin-bottom: 6px; }
+.guide-link { padding: 8px 12px; border-radius: 12px; font-size: 14px; color: var(--ink-2); }
+.guide-link:hover { background: var(--surface-2); color: var(--ink); }
+.guide-link.is-on { background: var(--accent-soft); color: var(--accent-strong); font-weight: 500; }
+.guide-entry { display: flex; flex-direction: column; gap: 18px; align-self: flex-start; }
+.guide-term { margin: 0; font-size: var(--t-2xl); font-weight: 600; letter-spacing: -0.03em; }
+.guide-formula { background: var(--surface-2); border-radius: var(--r-md); padding: 18px; font-size: 18px; overflow-x: auto; }
+.guide-related { display: flex; flex-direction: column; gap: 8px; }
+.guide-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.guide-chip { padding: 6px 12px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-strong); font-size: 13px; }
+.guide-source { color: var(--accent); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+.guide-source:hover { text-decoration: underline; }

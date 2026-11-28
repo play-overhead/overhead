@@ -1,0 +1,237 @@
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.hero-copy {
+  flex: 999 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  padding: 16px 0;
+}
+
+.hero-copy .h1 {
+  max-width: 15ch;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* The ledger card is always dark ink on light, light ink on dark: an inverted surface. */
+.ledger-card {
+  --shots-on-invert: #e0a040;
+  --time-on-invert: #9a85ff;
+  --qubits-on-invert: #3dc28e;
+  --accent-on-invert: #6f86ff;
+  --invert-muted: #9a9da5;
+  --invert-tile: #17181c;
+  flex: 1 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+:root[data-theme="dark"] .ledger-card {
+  --shots-on-invert: #d08a1e;
+  --time-on-invert: #7a5af8;
+  --qubits-on-invert: #1f9d6b;
+  --accent-on-invert: #3355ff;
+  --invert-muted: #5c5f66;
+  --invert-tile: #e6e4de;
+}
+
+.ledger-head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ledger-label {
+  color: var(--invert-muted);
+}
+
+.ledger-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ledger-tile {
+  background: var(--invert-tile);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ledger-value {
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 500;
+}
+
+.ledger-unit {
+  font-size: 13px;
+  color: var(--invert-muted);
+}
+
+.ledger-empty {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--invert-muted);
+}
+
+.ledger-fact {
+  margin-top: auto;
+  border-top: 1px solid color-mix(in srgb, var(--invert-ink) 14%, transparent);
+  padding-top: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.ledger-fact p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.campaign {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: 24px;
+}
+
+.campaign-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.mode-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 220px;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.mode-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.mode-card.is-active {
+  border: 2px solid var(--accent);
+  padding: 21px;
+}
+
+.mode-card.is-active .mode-index,
+.mode-card.is-active .mode-status {
+  color: var(--accent);
+}
+
+.mode-card.is-locked {
+  background: var(--surface-sunk);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.mode-card.is-locked:hover {
+  transform: none;
+  border-color: var(--line-strong);
+}
+
+.mode-index,
+.mode-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mode-status {
+  margin-top: auto;
+}
+
+.mode-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mode-blurb {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.spectrum {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.spectrum-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  counter-reset: s;
+}
+
+.spectrum-list li {
+  padding: 6px 12px;
+  border-radius: 14px;
+  color: var(--muted);
+}
+
+.spectrum-credit {
+  margin-left: auto;
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  .ledger-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .ledger-tile {
+    padding: 12px;
+  }
+  .spectrum-credit {
+    margin-left: 0;
+  }
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 5vw, 56px);
+}
