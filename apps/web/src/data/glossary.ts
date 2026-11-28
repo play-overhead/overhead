@@ -178,3 +178,30 @@ export const GLOSSARY: Entry[] = [
 ];
 
 export const byId = (id: string) => GLOSSARY.find((e) => e.id === id);
+
+GLOSSARY.push(
+  {
+    id: "twirling",
+    term: "Pauli twirling",
+    group: "Mitigation",
+    short: "Sandwich each gate between random Paulis that cancel out ideally. On average, any gate error becomes a Pauli error, which a noise learner can measure and mitigation can undo.",
+    related: ["pauli-noise", "pec"],
+    source: { label: "Qiskit docs: Error mitigation and suppression", url: "https://quantum.cloud.ibm.com/docs/guides/error-mitigation-and-suppression-techniques" },
+  },
+  {
+    id: "dd",
+    term: "Dynamical decoupling",
+    group: "Mitigation",
+    short: "Pulses applied to idle qubits that average away slow noise. It only helps where qubits wait. A circuit with no idle time gains nothing.",
+    related: ["twirling"],
+    source: { label: "Qiskit docs: Error mitigation and suppression", url: "https://quantum.cloud.ibm.com/docs/guides/error-mitigation-and-suppression-techniques" },
+  },
+  {
+    id: "m3",
+    term: "M3",
+    group: "Mitigation",
+    short: "Matrix-free measurement mitigation. Calibrates readout errors and inverts them on the bitstrings you actually observed. For one measured qubit it matches TREX.",
+    related: ["trex"],
+    source: { label: "mthree documentation", url: "https://qiskit.github.io/qiskit-addon-mthree/" },
+  },
+);

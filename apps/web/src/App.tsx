@@ -6,6 +6,7 @@ import { FieldGuide } from "./screens/FieldGuide";
 import { Building } from "./screens/Building";
 import { Loom } from "./screens/loom/Loom";
 import { Lattice } from "./screens/lattice/Lattice";
+import { Bench } from "./screens/bench/Bench";
 import { ThresholdLab } from "./screens/lattice/ThresholdLab";
 import { LearnIndex } from "./screens/learn/LearnIndex";
 import { P0 } from "./screens/learn/P0";
@@ -32,7 +33,8 @@ export function App() {
               <Route path="/teach" element={<Building title="For teachers" track="Instructor mode" />} />
               <Route path="/play/loom" element={<Loom />} />
               <Route path="/play/loom/:level" element={<Loom />} />
-              <Route path="/play/bench/*" element={<Building title="The Bias Bench" track="Mitigation" />} />
+              <Route path="/play/bench" element={<Bench />} />
+              <Route path="/play/bench/:level" element={<Bench />} />
               <Route path="/play/lattice" element={<Lattice />} />
               <Route path="/play/lattice/lab" element={<ThresholdLab />} />
               <Route path="/play/lattice/:level" element={<Lattice />} />

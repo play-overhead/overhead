@@ -1,0 +1,28 @@
+.bench-rack, .bench-method { display: flex; flex-direction: column; gap: 16px; }
+.rack-group { display: flex; flex-direction: column; gap: 8px; }
+.rack-head { font-size: 13px; color: var(--muted); }
+.rack-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.mod { height: 44px; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 14px; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+.mod.on { background: var(--invert-bg); color: var(--invert-ink); border-color: var(--invert-bg); }
+.mod.on.accent { background: var(--accent-soft); color: var(--accent-strong); border: 2px solid var(--accent); font-weight: 500; }
+.mod:disabled { opacity: 0.55; cursor: not-allowed; }
+.bench-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.bench-empty { display: flex; flex-direction: column; gap: 8px; }
+.bench-empty p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.costbar { display: flex; align-items: flex-end; gap: 6px; height: 64px; }
+.cb { flex: 1; border-radius: 6px 6px 2px 2px; background: var(--surface-sunk); transition: background-color 150ms ease; }
+.cb.on { background: var(--accent); }
+.bench-pop { animation: pop 300ms cubic-bezier(.2,.8,.2,1); transform-box: fill-box; transform-origin: center; }
+@keyframes pop { from { transform: scale(0.3); opacity: 0; } }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--surface-2); border-radius: var(--r-md); padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.stat .v { font-size: 20px; }
+.stat .k { font-size: 12px; color: var(--muted); }
+.slider { display: flex; flex-direction: column; gap: 6px; }
+.slider label { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.slider input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
+.verdict { padding: 12px 14px; border-radius: var(--r-md); font-size: 14px; line-height: 1.5; }
+.verdict.ok { background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+.verdict.bad { background: color-mix(in srgb, var(--error) 12%, var(--surface)); }
+.bench-method .slider, .readout .slider { flex: none; }
+.bound-warning { font-size: 13px; line-height: 1.5; color: var(--warn-ink); margin: 0; }
