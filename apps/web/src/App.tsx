@@ -5,6 +5,11 @@ import { Home } from "./screens/Home";
 import { FieldGuide } from "./screens/FieldGuide";
 import { Building } from "./screens/Building";
 import { Loom } from "./screens/loom/Loom";
+import { LearnIndex } from "./screens/learn/LearnIndex";
+import { P0 } from "./screens/learn/P0";
+import { P1 } from "./screens/learn/P1";
+import { P2 } from "./screens/learn/P2";
+import { P3 } from "./screens/learn/P3";
 
 export function App() {
   return (
@@ -15,7 +20,11 @@ export function App() {
           <main id="main">
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/learn/*" element={<Building title="Primers" track="Learn" />} />
+              <Route path="/learn" element={<LearnIndex />} />
+              <Route path="/learn/p0" element={<P0 />} />
+              <Route path="/learn/p1" element={<P1 />} />
+              <Route path="/learn/p2" element={<P2 />} />
+              <Route path="/learn/p3" element={<P3 />} />
               <Route path="/guide" element={<FieldGuide />} />
               <Route path="/guide/:id" element={<FieldGuide />} />
               <Route path="/teach" element={<Building title="For teachers" track="Instructor mode" />} />

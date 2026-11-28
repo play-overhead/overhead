@@ -1,0 +1,104 @@
+{
+ "meta": {
+  "qiskit": "2.6.2",
+  "qiskit_aer": "0.18.4",
+  "method": "density_matrix",
+  "noise": {
+   "p1": 0.002,
+   "p2": 0.015,
+   "pm": 0.01
+  }
+ },
+ "cases": [
+  {
+   "fidelityAll": 0.9259300144930553,
+   "fidelityKept": 0.9259300144930551,
+   "acceptance": 1.0000000000000002,
+   "reference": [],
+   "name": "L2 plain",
+   "labels": [],
+   "frameSampler": {
+    "fidelityAll": 0.925765,
+    "fidelityKept": 0.925765,
+    "acceptance": 1,
+    "shots": 400000
+   }
+  },
+  {
+   "fidelityAll": 0.8704006302679211,
+   "fidelityKept": 0.9610093849588421,
+   "acceptance": 0.8794116982103062,
+   "reference": [
+    0,
+    0
+   ],
+   "name": "L2 best pair",
+   "labels": [
+    "IZIIII -> +XZIIII",
+    "ZIIIII -> +YYXIII"
+   ],
+   "frameSampler": {
+    "fidelityAll": 0.8698325,
+    "fidelityKept": 0.9608304368354884,
+    "acceptance": 0.878935,
+    "shots": 400000
+   }
+  },
+  {
+   "fidelityAll": 0.8703532673104002,
+   "fidelityKept": 0.9472730729538674,
+   "acceptance": 0.8921897026605866,
+   "reference": [
+    0,
+    0
+   ],
+   "name": "L2 same pair as L3",
+   "labels": [
+    "IZIIII -> +XZIIII",
+    "IIIZII -> +IZZZII"
+   ],
+   "frameSampler": {
+    "fidelityAll": 0.8698375,
+    "fidelityKept": 0.9471376138042805,
+    "acceptance": 0.8916075,
+    "shots": 400000
+   }
+  },
+  {
+   "fidelityAll": 0.9240967470689077,
+   "fidelityKept": 0.9240967470689078,
+   "acceptance": 1.0,
+   "reference": [],
+   "name": "L3 plain",
+   "labels": []
+  },
+  {
+   "fidelityAll": 0.8686389259001919,
+   "fidelityKept": 0.9465917730639297,
+   "acceptance": 0.8910686845192437,
+   "reference": [
+    0,
+    0
+   ],
+   "name": "L3 pair across T",
+   "labels": [
+    "IZIIII -> +XZIIII",
+    "IIIZII -> +IZZZII"
+   ]
+  },
+  {
+   "fidelityAll": 0.8600686219847702,
+   "fidelityKept": 0.950204079219937,
+   "acceptance": 0.876216251306294,
+   "reference": [
+    0,
+    0
+   ],
+   "name": "L3 best pair",
+   "labels": [
+    "IZIIII -> +XZIIII",
+    "IIZIII -> +XZXYII"
+   ]
+  }
+ ]
+}

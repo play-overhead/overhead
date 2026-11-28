@@ -11,6 +11,7 @@ import { BigNumber } from "../../components/BigNumber";
 import { Debrief } from "../../components/Debrief";
 import { play } from "../../lib/sound";
 import { recordLevel } from "../../lib/progress";
+import aer from "../../data/aer_loom.json";
 import "./Loom.css";
 
 interface Placed {
@@ -322,6 +323,16 @@ export function Loom() {
               {lvl.glossary.map((g) => <Term key={g} id={g} chip />)}
             </div>
           </div>
+          {lvl.id === "loom-3" && <AerComparison />}
+          {lvl.id === "loom-2" && (
+            <div className="card computed">
+              <span className="label">Verified with Qiskit Aer</span>
+              <p>
+                Exact density matrix simulation of the best pair of checks gives {aerCase("L2 best pair").fidelityKept.toFixed(3)} after post-selection,
+                at {(aerCase("L2 best pair").acceptance * 100).toFixed(1)}% acceptance. Our in-browser sampler agrees to within 0.001.
+              </p>
+            </div>
+          )}
         </aside>
       </div>
 
@@ -333,6 +344,40 @@ export function Loom() {
           next={next ? { label: `Next: ${next.title}`, onClick: () => nav(`/play/loom/${idx + 2}`) } : { label: "Back to the campaign", onClick: () => nav("/") }}
         />
       )}
+    </div>
+  );
+}
+
+type AerCase = (typeof aer.cases)[number];
+function aerCase(name: string): AerCase {
+  return aer.cases.find((c) => c.name === name)!;
+}
+
+/** Clifford only versus T-doped, computed exactly with Qiskit Aer (density matrix). */
+function AerComparison() {
+  const rows: [string, string, string, string][] = [
+    ["No checks", aerCase("L2 plain").fidelityAll.toFixed(3), aerCase("L3 plain").fidelityAll.toFixed(3), "plain"],
+    ["Z on q1 and Z on q3, from the input", aerCase("L2 same pair as L3").fidelityKept.toFixed(3), aerCase("L3 pair across T").fidelityKept.toFixed(3), "same"],
+    ["Best pair we found", aerCase("L2 best pair").fidelityKept.toFixed(3), aerCase("L3 best pair").fidelityKept.toFixed(3), "best"],
+  ];
+  return (
+    <div className="card computed aer">
+      <span className="label">Clifford only vs T doped · exact, Qiskit Aer</span>
+      <table className="aer-table">
+        <thead>
+          <tr><th scope="col">Fidelity</th><th scope="col">Clifford</th><th scope="col">With T</th></tr>
+        </thead>
+        <tbody>
+          {rows.map(([k, a, b, id]) => (
+            <tr key={id} className={id === "best" ? "hl" : ""}><th scope="row">{k}</th><td className="mono">{a}</td><td className="mono">{b}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        The T gate itself costs almost nothing, and checks that pass it work just as well. What it takes away is the best check:
+        a Z on q0 from the input reaches the T as a Y on q1 and snags. The ceiling drops from {aerCase("L2 best pair").fidelityKept.toFixed(3)} to {aerCase("L3 best pair").fidelityKept.toFixed(3)}.
+      </p>
+      <span className="muted small mono">qiskit {aer.meta.qiskit} · qiskit-aer {aer.meta.qiskit_aer} · density matrix</span>
     </div>
   );
 }
