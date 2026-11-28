@@ -70,7 +70,7 @@ export function Home() {
       <section id="campaign" className="campaign" aria-labelledby="campaign-title">
         <div className="campaign-head">
           <h2 id="campaign-title" className="h2">The campaign</h2>
-          <span className="mono muted" style={{ fontSize: 12 }}>17 levels · about 40 minutes</span>
+          <span className="mono muted" style={{ fontSize: 12 }}>4 primers, 10 levels and a lab · about 45 minutes</span>
         </div>
         <div className="mode-grid">
           {MODES.map((m) => {
@@ -96,7 +96,7 @@ export function Home() {
                 <span className="mode-title">{m.title}</span>
                 <span className="mode-blurb">{m.blurb}</span>
                 <span className="mono mode-status">
-                  {m.locked ? "Unlocks after 03" : done === 0 ? `${m.levels} levels` : done >= m.levels ? "Complete" : `${done} of ${m.levels} done`}
+                  {m.locked ? "Coming after the hackathon" : done === 0 ? `${m.levels} levels` : done >= m.levels ? "Complete" : `${done} of ${m.levels} done`}
                 </span>
               </Link>
             );

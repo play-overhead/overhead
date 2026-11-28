@@ -136,6 +136,13 @@ export function LoomHardware() {
                   <div className="stat"><span className="v mono">{best.fidelity.toFixed(3)}</span><span className="k">best, {best.checks} checks</span></div>
                   <div className="stat"><span className="v mono">{(best.acceptance * 100).toFixed(0)}%</span><span className="k">shots kept at best</span></div>
                 </div>
+                {isReal && (
+                  <p className="hw-insight">
+                    The model predicted {predicted[0].fidelity.toFixed(3)} without checks; the device gave {measured[0].fidelity.toFixed(3)}.
+                    Checks still paid off: +{(best.fidelity - measured[0].fidelity).toFixed(3)} fidelity for {(100 * (1 - best.acceptance)).toFixed(0)}% of shots discarded.
+                    Real hardware is noisier than its published error rates, which is exactly why detection helps.
+                  </p>
+                )}
                 <div className={`verdict ${bet !== null && Math.abs(measured[bet].fidelity - best.fidelity) <= best.stderr ? "ok" : "bad"}`}>
                   {bet !== null && Math.abs(measured[bet].fidelity - best.fidelity) <= best.stderr
                     ? `Good call. ${bet} checks is within one standard error of the best.`

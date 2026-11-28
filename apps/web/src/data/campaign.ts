@@ -16,7 +16,7 @@ export const MODES: Mode[] = [
   { id: "loom", index: "01", track: "Detection", title: "The Check Loom", blurb: "Thread Pauli checks through a circuit. Catch errors, discard bad shots.", route: "/play/loom", levels: 4 },
   { id: "bench", index: "02", track: "Mitigation", title: "The Bias Bench", blurb: "Pull a noisy average back to the truth. Mind the shot bill.", route: "/play/bench", levels: 4 },
   { id: "lattice", index: "03", track: "Correction", title: "The Lattice", blurb: "Be the decoder on a surface code. Then watch the threshold appear.", route: "/play/lattice", levels: 2 },
-  { id: "finale", index: "04", track: "Finale", title: "Game of Surface Codes", blurb: "Schedule logical operations with lattice surgery. All three currencies at once.", route: "/play/finale", levels: 1, locked: true },
+  { id: "finale", index: "04", track: "Finale", title: "Game of Surface Codes", blurb: "Schedule logical operations with lattice surgery. All three currencies at once. In development.", route: "/play/finale", levels: 1, locked: true },
 ];
 
 export const WORTH_KNOWING = [
