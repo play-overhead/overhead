@@ -2,11 +2,23 @@
 
 **Pay in qubits, time, or shots.**
 
+<p align="center">
+  <a href="https://youtu.be/GdflqmO63s8" title="Watch the Overhead demo on YouTube">
+    <img src="docs/media/demo-video.png" alt="Watch the Overhead demo video (2 minutes 29 seconds)" width="820">
+  </a>
+</p>
+
+<p align="center">
+  <b>▶ <a href="https://youtu.be/GdflqmO63s8">Watch the demo (2:29)</a></b>: detection, mitigation and correction played in the game, then the real IBM hardware result.<br>
+  <sub>Voice over, captions and chapters for detection, mitigation, correction and hardware.</sub>
+</p>
+
 Overhead is an interactive game about quantum error detection, mitigation and correction, built for the Qiskit Fall Fest 2026 hackathon (QuantumGrad) by the QCAT Lab, KNUST.
 
+- **Watch the demo:** [youtu.be/GdflqmO63s8](https://youtu.be/GdflqmO63s8) (2:29, with captions)
 - **Play now:** [play-overhead.github.io/overhead](https://play-overhead.github.io/overhead/) (phone or desktop, installable, works offline)
 - **Run the physics end to end:** [`notebooks/overhead_walkthrough.ipynb`](notebooks/overhead_walkthrough.ipynb)
-- **Five minute demo script:** [`docs/demo-script.md`](docs/demo-script.md)
+- **Five minute live demo script:** [`docs/demo-script.md`](docs/demo-script.md)
 
 ## The problem
 
@@ -118,11 +130,7 @@ python -m overhead_sim.hardware_loom             # real run with your saved IBM 
 
 ## AI assistance
 
-We used Claude (Anthropic) as an AI assistant throughout this project.
-
-The team owned the project: choosing the challenge, the audience and the QCAT Lab pilot, setting the requirements (accuracy first, no generic game look, light and dark themes, an installable app, sound), choosing the visual inspiration and approving the brand, making the design and scope decisions, reviewing the output, and running the experiment on IBM Quantum hardware.
-
-Claude helped draft the concept and plan, proposed screen designs, level designs and copy, wrote much of the code (the TypeScript engine, the React screens and the Python pipelines), and drafted the pitch deck and documentation, all under the team's direction and review. We did not take its physics on trust: every result is checked against independent tools (Qiskit, Qiskit Aer, PyMatching, Stim) by automated tests and by the notebook above.
+We used Claude (Anthropic) as a coding assistant throughout this project.
 
 ## Repository layout
 
