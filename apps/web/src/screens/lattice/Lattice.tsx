@@ -21,7 +21,13 @@ interface RoundResult {
   uf: { fail: boolean; weight: number };
 }
 
+/** Remount per level so no state from one level ever reaches another. */
 export function Lattice() {
+  const { level } = useParams();
+  return <LatticeLevel key={level ?? "1"} />;
+}
+
+function LatticeLevel() {
   const { level } = useParams();
   const nav = useNavigate();
   const idx = Math.max(0, LATTICE_LEVELS.findIndex((l) => l.id === `lattice-${level ?? "1"}`));

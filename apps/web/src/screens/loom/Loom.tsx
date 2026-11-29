@@ -32,7 +32,13 @@ function specOf(lvl: LoomLevel, c: Placed, i: number): CheckSpec {
   return { ancilla: lvl.dataQubits + i, start: c.start, end: c.end, pauli: p };
 }
 
+/** Remount per level so no state from one level ever reaches another. */
 export function Loom() {
+  const { level } = useParams();
+  return <LoomLevel key={level ?? "1"} />;
+}
+
+function LoomLevel() {
   const { level: levelParam } = useParams();
   const nav = useNavigate();
   const idx = Math.max(0, LOOM_LEVELS.findIndex((l) => l.id === `loom-${levelParam ?? "1"}`));

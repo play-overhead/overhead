@@ -25,7 +25,13 @@ interface Run {
   curve?: (c: number) => number;
 }
 
+/** Remount per level so no state from one level ever reaches another. */
 export function Bench() {
+  const { level } = useParams();
+  return <BenchLevel key={level ?? "1"} />;
+}
+
+function BenchLevel() {
   const { level } = useParams();
   const nav = useNavigate();
   const idx = Math.max(0, BENCH_LEVELS.findIndex((l) => l.id === `bench-${level ?? "1"}`));
