@@ -118,7 +118,11 @@ python -m overhead_sim.hardware_loom             # real run with your saved IBM 
 
 ## AI assistance
 
-We used Claude (Anthropic) as a coding assistant throughout this project.
+We used Claude (Anthropic) as an AI assistant throughout this project.
+
+The team owned the project: choosing the challenge, the audience and the QCAT Lab pilot, setting the requirements (accuracy first, no generic game look, light and dark themes, an installable app, sound), choosing the visual inspiration and approving the brand, making the design and scope decisions, reviewing the output, and running the experiment on IBM Quantum hardware.
+
+Claude helped draft the concept and plan, proposed screen designs, level designs and copy, wrote much of the code (the TypeScript engine, the React screens and the Python pipelines), and drafted the pitch deck and documentation, all under the team's direction and review. We did not take its physics on trust: every result is checked against independent tools (Qiskit, Qiskit Aer, PyMatching, Stim) by automated tests and by the notebook above.
 
 ## Repository layout
 
