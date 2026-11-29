@@ -289,7 +289,7 @@ export function Lattice() {
               <span className="label">This round</span>
               <span className="label">Survived {survived} of {results.length}</span>
             </div>
-            <div className="round-dots" aria-label="Rounds">
+            <div className="round-dots" role="img" aria-label={`Round progress: ${survived} survived of ${results.length} played, ${lvl.rounds} in total`}>
               {Array.from({ length: lvl.rounds }, (_, r) => (
                 <span key={r} className={`rd ${results[r] ? (results[r].you.fail ? "bad" : "good") : r === round ? "now" : ""}`} />
               ))}

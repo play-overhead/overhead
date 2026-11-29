@@ -37,7 +37,7 @@
 .qtile { width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; transition: background-color 160ms ease, color 160ms ease, transform 120ms ease; }
 .qtile:active { transform: scale(0.96); }
 .qtile.flipped { background: var(--pauli-x); border-color: var(--pauli-x); color: #fff; }
-.pbtn { min-width: 56px; height: 48px; border-radius: var(--r-pill); border: 0; color: #fff; font-weight: 600; padding: 0 18px; }
+.pbtn { min-width: 56px; height: 48px; border-radius: var(--r-pill); border: 0; color: #fff; font-weight: 600; font-size: 24px; padding: 0 18px; }
 .pbtn.X { background: var(--pauli-x); } .pbtn.Y { background: var(--pauli-y); } .pbtn.Z { background: var(--pauli-z); }
 .pbtn[aria-pressed="false"] { opacity: 0.5; }
 .gate-btn { min-width: 64px; height: 48px; border-radius: var(--r-md); border: 1px solid var(--line-strong); background: var(--surface); font-weight: 600; font-size: 15px; }

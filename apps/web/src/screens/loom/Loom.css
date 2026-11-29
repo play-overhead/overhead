@@ -13,7 +13,7 @@
 .loom-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .loom-goal { font-size: 15px; font-weight: 500; }
 .loom-brush { display: inline-flex; gap: 6px; }
-.brush { width: 44px; height: 44px; border-radius: 50%; border: 2px solid transparent; font-weight: 600; color: #fff; opacity: 0.45; transition: opacity 120ms ease, transform 120ms ease; }
+.brush { width: 44px; height: 44px; border-radius: 50%; border: 2px solid transparent; font-weight: 600; font-size: 24px; color: #fff; opacity: 0.45; transition: opacity 120ms ease, transform 120ms ease; }
 .brush[aria-checked="true"] { opacity: 1; transform: scale(1.06); border-color: var(--ink); }
 .brush-X { background: var(--pauli-x); }
 .brush-Y { background: var(--pauli-y); }
