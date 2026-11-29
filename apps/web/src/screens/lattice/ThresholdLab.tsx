@@ -97,7 +97,7 @@ export function ThresholdLab() {
                     <text x={L - 8} y={sy(v) + 4} textAnchor="end" fontSize="11" className="mono" fill="var(--muted)">{v >= 0.01 ? v : v.toExponential(0)}</text>
                   </g>
                 ))}
-                {ps.map((p) => (
+                {ps.filter((p, i) => i === 0 || sx(p) - sx(ps[i - 1]) >= 34 || i % 2 === 0).map((p) => (
                   <text key={p} x={sx(p)} y={H - B + 18} textAnchor="middle" fontSize="11" className="mono" fill="var(--muted)">{p}</text>
                 ))}
                 <text x={(L + W - R) / 2} y={H - 10} textAnchor="middle" fontSize="12" fill="var(--muted)">physical error rate p</text>
